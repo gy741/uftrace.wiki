@@ -3,26 +3,22 @@
 $ git clone https://github.com/VirusTotal/yara.git
 ```
 
-**2. Configuration**
+**2. Configuration and Build**
 ```
 $ sudo apt-get install automake libtool make gcc flex bison -y
 $ ./bootstrap.sh
 $ ./configure --disable-shared
-```
-
-**3. Compilation**
-```
 $ make -j4
 ```
 
-**4. Check the generated binary**
+**3. Check the generated binary**
 ```
 $ echo "rule dummy { condition: true }" > my_first_rule
 $ ./yara my_first_rule my_first_rule
 dummy my_first_rule
 ```
 
-**5. Record yara with uftrace**
+**4. Record yara with uftrace**
 
 uftrace can now record the target program `yara`, which is not compiled with `-pg` or `-finstrument-functions`, but it can be possible with [full-dynamic tracing](https://uftrace.github.io/slide/#full-dynamic-tracing) feature. Please note that the following command uses `-P.` option.
 
@@ -31,7 +27,7 @@ $ uftrace record -P. -a ./yara my_first_rule my_first_rule
 dummy my_first_rule
 ```
 
-**6. uftrace replay output**
+**5. uftrace replay output**
 ```
 $ uftrace replay
 # DURATION     TID     FUNCTION
@@ -82,7 +78,7 @@ $ uftrace replay
 ...
 ```
 
-**7. uftrace tui output**
+**6. uftrace tui output**
 ```
 $ uftrace tui
 ```
