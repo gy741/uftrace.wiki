@@ -79,11 +79,9 @@ $ uftrace replay
 ```
 
 **6. uftrace tui output**
-```
-$ uftrace tui
-```
 
 ```
+$ uftrace tui
   TOTAL TIME : FUNCTION
     3.567 ms : (1) yara
     3.567 ms : (1) main
