@@ -23,6 +23,7 @@ dummy my_first_rule
 ```
 
 **5. Record yara with uftrace**
+
 uftrace can now record the target program `yara`, which is not compiled with `-pg` or `-finstrument-functions`, but it can be possible with [full-dynamic tracing](https://uftrace.github.io/slide/#full-dynamic-tracing) feature. Please note that the following command uses `-P.` option.
 
 ```
@@ -132,3 +133,4 @@ $ uftrace tui
              :  │
     0.277 us :  ├─(1) yr_compiler_set_callback
 ```
+
